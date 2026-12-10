@@ -1,0 +1,6 @@
+{
+  "name": "JadwalKu",
+  "description": "Dasbor jadwal pelajaran harian, checklist perlengkapan tas, status piket kelas, editor jadwal, dan sinkronisasi JSON untuk pelajar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

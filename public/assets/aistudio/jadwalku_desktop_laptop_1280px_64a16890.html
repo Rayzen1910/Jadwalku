@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JadwalKu — Desktop Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-indigo': '#6366F1',
+        'emerald-accent': '#10B981',
+        'amber-alert': '#F59E0B',
+        'deep-zinc': '#09090B',
+        'elevated-zinc': '#18181B',
+        'border-zinc': '#27272A',
+        'surface': '#09090B',
+        'on-surface': '#FAFAFA',
+        'surface-container': '#18181B',
+        'surface-container-high': '#222226',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#27272A',
+        'outline-variant': '#3F3F46',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E1E0FF',
+        'secondary': '#10B981',
+        'on-secondary': '#002113',
+        'secondary-container': '#003824',
+        'on-secondary-container': '#6FFBBE',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#DE3730',
+        'on-error': '#070707',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] grid grid-cols-[220px_1fr_360px] bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (220px) -->
+    <aside class="min-h-[1024px] bg-surface-container/60 backdrop-blur-md border-r border-outline p-lg flex flex-col justify-between gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- App Logo -->
+        <div class="flex items-center gap-md px-sm pt-xs">
+          <div class="w-9 h-9 rounded bg-primary-container border border-electric-indigo/50 flex items-center justify-center text-electric-indigo shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface block">JadwalKu</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Kelas XI-IPA 2</span>
+          </div>
+        </div>
+
+        <!-- Smart Mode Toggle Switch ("Hari Ini" vs "Persiapan Besok") -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-xs">Mode Pintar</span>
+          <div data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="grid grid-cols-2 p-xs rounded bg-surface border border-outline gap-xs">
+            <button type="button" id="mode-today" role="tab" aria-selected="true" onclick="setSmartMode(&#39;today&#39;)" class="px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change text-center">
+              <span data-design-text-token="label-md">Hari Ini</span>
+            </button>
+            <button type="button" id="mode-tomorrow" role="tab" aria-selected="false" onclick="setSmartMode(&#39;tomorrow&#39;)" class="px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change text-center">
+              <span data-design-text-token="label-md">Besok</span>
+            </button>
+          </div>
+          <p id="mode-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant px-xs">Fokus jadwal hari ini</p>
+        </div>
+
+        <!-- Quick Day Navigation Pills -->
+        <nav aria-label="Navigasi Hari" class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-xs mb-xs">Pilih Hari</span>
+          <div id="day-nav-list" class="flex flex-col gap-xs">
+            <button type="button" data-day="Senin" onclick="selectDay(&#39;Senin&#39;)" class="day-pill flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Senin</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">5 Mapel</span>
+            </button>
+            <button type="button" data-day="Selasa" onclick="selectDay(&#39;Selasa&#39;)" class="day-pill flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Selasa</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">5 Mapel</span>
+            </button>
+            <button type="button" data-day="Rabu" onclick="selectDay(&#39;Rabu&#39;)" class="day-pill flex items-center justify-between px-md py-sm rounded bg-primary-container border border-electric-indigo/60 text-on-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Rabu</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="w-2 h-2 rounded-full bg-electric-indigo"></span>
+            </button>
+            <button type="button" data-day="Kamis" onclick="selectDay(&#39;Kamis&#39;)" class="day-pill flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Kamis</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 Mapel</span>
+            </button>
+            <button type="button" data-day="Jumat" onclick="selectDay(&#39;Jumat&#39;)" class="day-pill flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Jumat</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">3 Mapel</span>
+            </button>
+            <button type="button" data-day="Sabtu" onclick="selectDay(&#39;Sabtu&#39;)" class="day-pill flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sabtu</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Ekskul</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Actions -->
+      <div class="flex flex-col gap-sm pt-lg border-t border-outline">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showFeedback(&#39;Mode Edit Jadwal siap digunakan.&#39;)" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface-container border border-outline text-on-surface hover:bg-surface-container-high hover:border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-indigo transition-colors duration-state-change w-full">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">edit_calendar</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Edit Jadwal</span>
+        </button>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="showFeedback(&#39;JSON jadwal disinkronkan untuk APK Mobile.&#39;)" class="inline-flex items-center justify-center gap-xs px-sm py-sm rounded bg-primary-container border border-electric-indigo text-on-primary-container hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-indigo transition-colors duration-state-change w-full">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">sync</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Sync / Export JSON</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Column (Main Timeline) -->
+    <main class="p-xl flex flex-col gap-xl min-w-0">
+      <header class="flex items-center justify-between gap-lg border-b border-outline pb-lg">
+        <div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-xs">Jadwal Pelajaran Harian</p>
+          <h1 id="current-date-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Rabu, 10 Desember 2026</h1>
+        </div>
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/40">
+            <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sedang Berlangsung</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Feedback Toast (hidden by default) -->
+      <div id="sync-toast" class="hidden px-lg py-md rounded bg-secondary-container/80 border border-secondary/40 text-on-secondary-container flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">check_circle</span>
+          <span id="sync-toast-text" data-design-text-token="body-md" class="font-body text-body-md">Tersinkron</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;sync-toast&#39;).classList.add(&#39;hidden&#39;)" class="text-on-secondary-container hover:text-on-surface" aria-label="Tutup notifikasi">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Vertical Schedule Timeline Cards -->
+      <section aria-label="Linimasa Pelajaran" class="flex flex-col gap-lg">
+        <!-- Slot 1: Matematika -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/85 backdrop-blur-md border border-outline rounded-lg p-xl flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">07:00 - 08:30 • Ruang 11-A</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Matematika</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-surface-container-high border border-outline text-on-surface-variant">Selesai</span>
+          </header>
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-on-surface-variant">Buku Paket</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-on-surface-variant">Penggaris</span>
+          </div>
+        </article>
+
+        <!-- Slot 2: Penjas (Active with Glowing Indigo Border) -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container/95 backdrop-blur-md border border-electric-indigo ring-2 ring-electric-indigo/30 rounded-lg p-xl flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container tabular-nums">08:30 - 10:00 • Lapangan Utama</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Penjas</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-md py-xs rounded-full bg-primary text-on-primary">Berlangsung</span>
+          </header>
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-primary-container border border-electric-indigo/40 text-on-primary-container">Baju Olahraga</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-primary-container border border-electric-indigo/40 text-on-primary-container">Sepatu Kets</span>
+          </div>
+        </article>
+
+        <!-- Slot 3: Bahasa Indonesia -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/85 backdrop-blur-md border border-outline rounded-lg p-xl flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">10:15 - 11:45 • Ruang 11-A</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Bahasa Indonesia</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-surface-container-high border border-outline text-on-surface-variant">Berikutnya</span>
+          </header>
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-on-surface-variant">Buku Catatan</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-on-surface-variant">Tempat Pensil</span>
+          </div>
+        </article>
+
+        <!-- Slot 4: Kimia -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/85 backdrop-blur-md border border-outline rounded-lg p-xl flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">12:30 - 14:00 • Lab Kimia</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Kimia</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-surface-container-high border border-outline text-on-surface-variant">Siang</span>
+          </header>
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-on-surface-variant">Jas Lab</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-on-surface-variant">Modul Praktikum</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Right Sticky Panel (2 Stacked Cards) -->
+    <aside class="p-xl pl-0 flex flex-col gap-xl">
+      <div class="sticky top-xl flex flex-col gap-xl">
+
+        <!-- Top Card: Checklist Perlengkapan Tas -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/90 backdrop-blur-md border border-outline rounded-lg p-xl flex flex-col gap-lg">
+          <header class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Checklist Perlengkapan Tas</h2>
+              <span id="bag-progress-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/40 tabular-nums">3/5 Barang Siap</span>
+            </div>
+            <!-- Visual Progress Bar -->
+            <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden border border-outline">
+              <div id="bag-progress-bar" class="h-full bg-secondary rounded-full transition-colors duration-state-change" style="width: 60%;"></div>
+            </div>
+          </header>
+
+          <fieldset data-component-id="checkbox-group" data-component-type="checkbox" data-component-variant="group" class="flex flex-col gap-sm">
+            <legend class="sr-only">Daftar perlengkapan tas</legend>
+            <label class="bag-row flex items-center gap-md min-h-[48px] px-md py-sm rounded bg-secondary-container/25 border border-secondary/40 cursor-pointer transition-colors duration-state-change">
+              <input type="checkbox" checked onchange="updateBagProgress()" class="bag-checkbox w-5 h-5 rounded-sm bg-surface border-secondary text-secondary focus:ring-secondary focus:ring-offset-surface">
+              <span data-design-text-token="body-md" class="bag-label font-body text-body-md text-on-surface line-through opacity-75">Baju Olahraga</span>
+            </label>
+            <label class="bag-row flex items-center gap-md min-h-[48px] px-md py-sm rounded bg-surface-container-high/60 border border-outline hover:border-outline-variant cursor-pointer transition-colors duration-state-change">
+              <input type="checkbox" onchange="updateBagProgress()" class="bag-checkbox w-5 h-5 rounded-sm bg-surface border-outline-variant text-secondary focus:ring-secondary focus:ring-offset-surface">
+              <span data-design-text-token="body-md" class="bag-label font-body text-body-md text-on-surface">Buku Paket MTK</span>
+            </label>
+            <label class="bag-row flex items-center gap-md min-h-[48px] px-md py-sm rounded bg-surface-container-high/60 border border-outline hover:border-outline-variant cursor-pointer transition-colors duration-state-change">
+              <input type="checkbox" onchange="updateBagProgress()" class="bag-checkbox w-5 h-5 rounded-sm bg-surface border-outline-variant text-secondary focus:ring-secondary focus:ring-offset-surface">
+              <span data-design-text-token="body-md" class="bag-label font-body text-body-md text-on-surface">Penggaris</span>
+            </label>
+            <label class="bag-row flex items-center gap-md min-h-[48px] px-md py-sm rounded bg-secondary-container/25 border border-secondary/40 cursor-pointer transition-colors duration-state-change">
+              <input type="checkbox" checked onchange="updateBagProgress()" class="bag-checkbox w-5 h-5 rounded-sm bg-surface border-secondary text-secondary focus:ring-secondary focus:ring-offset-surface">
+              <span data-design-text-token="body-md" class="bag-label font-body text-body-md text-on-surface line-through opacity-75">Botol Minum</span>
+            </label>
+            <label class="bag-row flex items-center gap-md min-h-[48px] px-md py-sm rounded bg-secondary-container/25 border border-secondary/40 cursor-pointer transition-colors duration-state-change">
+              <input type="checkbox" checked onchange="updateBagProgress()" class="bag-checkbox w-5 h-5 rounded-sm bg-surface border-secondary text-secondary focus:ring-secondary focus:ring-offset-surface">
+              <span data-design-text-token="body-md" class="bag-label font-body text-body-md text-on-surface line-through opacity-75">Tempat Pensil</span>
+            </label>
+          </fieldset>
+        </section>
+
+        <!-- Bottom Card: Status Piket Kelas -->
+        <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-warning-container/35 backdrop-blur-md border border-warning/40 rounded-lg p-xl flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-10 h-10 rounded bg-warning-container border border-warning/40 flex items-center justify-center text-warning shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cleaning_services</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Status Piket Kelas</h2>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-warning">Giliran Piket Hari Ini!</p>
+              </div>
+            </div>
+          </header>
+
+          <ul class="flex flex-col gap-sm">
+            <li class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-emerald-accent" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Menyapu lantai</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-warning" aria-hidden="true">radio_button_unchecked</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Menghapus papan tulis</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-warning" aria-hidden="true">radio_button_unchecked</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Buang sampah</span>
+            </li>
+          </ul>
+
+          <div class="pt-md border-t border-warning/20 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">Anggota Regu Rabu</span>
+            <div class="flex flex-wrap gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container border border-outline">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">R</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Raka</span>
+              </span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container border border-outline">
+                <span class="w-5 h-5 rounded-full bg-secondary text-on-secondary font-label text-label-sm flex items-center justify-center">S</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sinta</span>
+              </span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container border border-outline">
+                <span class="w-5 h-5 rounded-full bg-warning text-on-warning font-label text-label-sm flex items-center justify-center">B</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Bima</span>
+              </span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container border border-outline">
+                <span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm flex items-center justify-center">D</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dina</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function updateBagProgress() {
+      var rows = document.querySelectorAll('.bag-row');
+      var total = rows.length;
+      var checked = 0;
+      rows.forEach(function(row) {
+        var cb = row.querySelector('.bag-checkbox');
+        var label = row.querySelector('.bag-label');
+        if (cb.checked) {
+          checked++;
+          row.classList.remove('bg-surface-container-high/60', 'border-outline');
+          row.classList.add('bg-secondary-container/25', 'border-secondary/40');
+          label.classList.add('line-through', 'opacity-75');
+        } else {
+          row.classList.add('bg-surface-container-high/60', 'border-outline');
+          row.classList.remove('bg-secondary-container/25', 'border-secondary/40');
+          label.classList.remove('line-through', 'opacity-75');
+        }
+      });
+      document.getElementById('bag-progress-badge').textContent = checked + '/' + total + ' Barang Siap';
+      document.getElementById('bag-progress-bar').style.width = Math.round((checked / total) * 100) + '%';
+    }
+
+    function setSmartMode(mode) {
+      var todayBtn = document.getElementById('mode-today');
+      var tomorrowBtn = document.getElementById('mode-tomorrow');
+      var caption = document.getElementById('mode-caption');
+      var dateTitle = document.getElementById('current-date-title');
+      if (mode === 'today') {
+        todayBtn.className = 'px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change text-center';
+        tomorrowBtn.className = 'px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change text-center';
+        caption.textContent = 'Fokus jadwal hari ini';
+        dateTitle.textContent = 'Rabu, 10 Desember 2026';
+      } else {
+        tomorrowBtn.className = 'px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change text-center';
+        todayBtn.className = 'px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change text-center';
+        caption.textContent = 'Siapkan tas untuk Kamis';
+        dateTitle.textContent = 'Kamis, 11 Desember 2026';
+      }
+    }
+
+    function selectDay(day) {
+      var pills = document.querySelectorAll('.day-pill');
+      pills.forEach(function(pill) {
+        if (pill.getAttribute('data-day') === day) {
+          pill.className = 'day-pill flex items-center justify-between px-md py-sm rounded bg-primary-container border border-electric-indigo/60 text-on-primary-container transition-colors duration-state-change';
+        } else {
+          pill.className = 'day-pill flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change';
+        }
+      });
+    }
+
+    function showFeedback(msg) {
+      var toast = document.getElementById('sync-toast');
+      document.getElementById('sync-toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
